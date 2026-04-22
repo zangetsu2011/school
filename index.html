@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSchool | Responsive Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #f4f7fe; color: #2d3436; }
+        
+        .dashboard-container { display: flex; min-height: 100vh; }
+
+        /* Sidebar */
+        .sidebar { width: 260px; background: #1e272e; color: white; padding: 25px 15px; flex-shrink: 0; }
+        .sidebar .logo h2 { color: #00d2d3; text-align: center; margin-bottom: 40px; }
+        .sidebar ul { list-style: none; }
+        .sidebar ul li { 
+            padding: 12px 20px; margin-bottom: 10px; cursor: pointer; 
+            border-radius: 10px; display: flex; align-items: center; transition: 0.3s;
+        }
+        .sidebar ul li i { margin-right: 15px; }
+        .sidebar ul li.active { background: #341f97; color: #00d2d3; }
+
+        /* Main Content */
+        .main-content { flex: 1; padding: 30px; width: 100%; }
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; gap: 20px; }
+        .search-bar input { padding: 12px 20px; border-radius: 25px; border: none; width: 300px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+
+        .card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        
+        /* Grid tizimi */
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+        /* Progress bar */
+        .progress-container { background: #eee; height: 8px; border-radius: 5px; margin: 10px 0; }
+        .progress-fill { background: #341f97; height: 100%; border-radius: 5px; }
+
+        /* Jadval */
+        .table-wrapper { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 500px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .dashboard-container { flex-direction: column; }
+            .sidebar { width: 100%; padding: 15px; }
+            .sidebar ul { display: flex; overflow-x: auto; padding-bottom: 10px; }
+            .sidebar ul li { margin-bottom: 0; margin-right: 10px; white-space: nowrap; }
+            .sidebar .logo h2 { margin-bottom: 15px; }
+        }
+
+        @media (max-width: 600px) {
+            header { flex-direction: column-reverse; align-items: stretch; }
+            .search-bar input { width: 100%; }
+            .grid-3, .grid-2 { grid-template-columns: 1fr; }
+            .main-content { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <div class="logo"><h2>SmartSchool</h2></div>
+        <ul>
+            <li class="nav-item active" onclick="loadPage('home')"><i class="fas fa-home"></i> Bosh sahifa</li>
+            <li class="nav-item" onclick="loadPage('subjects')"><i class="fas fa-book"></i> Fanlarim</li>
+            <li class="nav-item" onclick="loadPage('schedule')"><i class="fas fa-calendar-alt"></i> Jadval</li>
+            <li class="nav-item" onclick="loadPage('settings')"><i class="fas fa-cog"></i> Sozlamalar</li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <div class="search-bar"><input type="text" placeholder="Qidiruv..."></div>
+            <div class="user-info">
+                <strong>Azizbek T.</strong>
+                <img src="https://i.pravatar.cc/40" style="border-radius: 50%; vertical-align: middle; margin-left: 10px;">
+            </div>
+        </header>
+
+        <div id="content-area">
+            </div>
+    </main>
+</div>
+
+<script>
+    function loadPage(page) {
+        const content = document.getElementById('content-area');
+        
+        // Aktiv menyuni belgilash
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+
+        if(page === 'home') {
+            content.innerHTML = `
+                <div class="card" style="background: linear-gradient(135deg, #341f97, #00d2d3); color: white;">
+                    <h2>Xush kelibsiz!</h2>
+                    <p>Bugungi darslaringizni tekshirishni unutmang.</p>
+                </div>
+                <div class="grid-3">
+                    <div class="card"><h3>4.8</h3><p>Reyting</p></div>
+                    <div class="card"><h3>95%</h3><p>Davomat</p></div>
+                    <div class="card"><h3>12</h3><p>Yutuqlar</p></div>
+                </div>
+            `;
+        } else if(page === 'subjects') {
+            content.innerHTML = `
+                <h2>Mening fanlarim</h2>
+                <div class="grid-2" style="margin-top:20px">
+                    <div class="card"><h4>Matematika</h4><div class="progress-container"><div class="progress-fill" style="width: 80%"></div></div></div>
+                    <div class="card"><h4>Informatika</h4><div class="progress-container"><div class="progress-fill" style="width: 95%"></div></div></div>
+                    <div class="card"><h4>Ingliz tili</h4><div class="progress-container"><div class="progress-fill" style="width: 70%"></div></div></div>
+                </div>
+            `;
+        } else if(page === 'schedule') {
+            content.innerHTML = `
+                <h2>Dars jadvali</h2>
+                <div class="card table-wrapper">
+                    <table>
+                        <tr><th>Soat</th><th>Dars</th><th>Xona</th></tr>
+                        <tr><td>08:30</td><td>Matematika</td><td>302-xona</td></tr>
+                        <tr><td>09:20</td><td>Fizika</td><td>Laboratoriya</td></tr>
+                        <tr><td>10:10</td><td>Informatika</td><td>IT Center</td></tr>
+                    </table>
+                </div>
+            `;
+        } else if(page === 'settings') {
+            content.innerHTML = `
+                <h2>Sozlamalar</h2>
+                <div class="card">
+                    <p>Profil ma'lumotlarini tahrirlash:</p>
+                    <input type="text" value="Azizbek Toshpo'latov" style="width:100%; padding:10px; margin:10px 0; border:1px solid #ddd; border-radius:5px;">
+                    <button style="padding:10px 20px; background:#341f97; color:white; border:none; border-radius:5px; cursor:pointer;">Saqlash</button>
+                </div>
+            `;
+        }
+    }
+
+    // Default sahifa
+    window.onload = () => loadPage('home');
+</script>
+</body>
+</html>
